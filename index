@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pardo Fit Club – Inscrição Fundadores</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0CC7A;
+    --gold-dim: #8a6f2e;
+    --green-dark: #0e1f14;
+    --green-mid: #1a3a24;
+    --green-card: #142018;
+    --bg: #060d08;
+    --text: #e8dfc5;
+    --text-dim: #8a9a8d;
+    --white: #f5f0e8;
+    --red: #e05252;
+    --success: #4caf7d;
+  }
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘Nunito’, sans-serif;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* ─── BG TEXTURE ─── */
+body::before {
+content: ‘’;
+position: fixed; inset: 0;
+background:
+radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,168,76,0.08) 0%, transparent 70%),
+radial-gradient(ellipse 60% 60% at 100% 100%, rgba(26,58,36,0.4) 0%, transparent 60%);
+pointer-events: none; z-index: 0;
+}
+
+.wrap { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 0 16px 60px; }
+
+/* ─── HERO ─── */
+.hero {
+text-align: center;
+padding: 36px 0 24px;
+animation: fadeDown 0.8s ease both;
+}
+
+.hero-logo {
+width: 140px; height: 140px;
+border-radius: 50%;
+object-fit: cover;
+border: 3px solid var(–gold-dim);
+box-shadow: 0 0 40px rgba(201,168,76,0.25);
+margin-bottom: 20px;
+}
+
+.hero h1 {
+font-family: ‘Cinzel’, serif;
+font-size: 2rem; font-weight: 900;
+background: linear-gradient(135deg, var(–gold-light), var(–gold), var(–gold-dim));
+-webkit-background-clip: text; -webkit-text-fill-color: transparent;
+letter-spacing: 4px;
+line-height: 1.15;
+}
+
+.hero h2 {
+font-family: ‘Cinzel’, serif;
+font-size: 0.85rem; font-weight: 600;
+color: var(–gold-dim);
+letter-spacing: 8px;
+margin-top: 4px;
+}
+
+/* ─── EARLY BIRD BANNER ─── */
+.founders-banner {
+background: linear-gradient(135deg, #1a3a24, #0e2218);
+border: 1px solid var(–gold-dim);
+border-radius: 16px;
+padding: 20px;
+margin: 20px 0;
+text-align: center;
+animation: fadeUp 0.8s 0.2s ease both;
+position: relative;
+overflow: hidden;
+}
+
+.founders-banner::before {
+content: ‘’;
+position: absolute; top: 0; left: 0; right: 0; height: 2px;
+background: linear-gradient(90deg, transparent, var(–gold), transparent);
+}
+
+.founders-banner .badge {
+display: inline-block;
+background: linear-gradient(135deg, var(–gold), var(–gold-light));
+color: #0a1a0e;
+font-family: ‘Cinzel’, serif;
+font-size: 0.65rem;
+font-weight: 700;
+letter-spacing: 3px;
+padding: 4px 14px;
+border-radius: 20px;
+margin-bottom: 12px;
+}
+
+.founders-banner h3 {
+font-family: ‘Cinzel’, serif;
+font-size: 1.1rem;
+color: var(–gold-light);
+margin-bottom: 14px;
+}
+
+.benefits-row {
+display: flex;
+gap: 12px;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+.benefit-pill {
+background: rgba(201,168,76,0.1);
+border: 1px solid rgba(201,168,76,0.3);
+border-radius: 30px;
+padding: 8px 16px;
+font-size: 0.82rem;
+font-weight: 700;
+color: var(–gold-light);
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.benefit-pill .icon { font-size: 1rem; }
+
+/* ─── SPOTS COUNTER ─── */
+.spots-bar {
+background: var(–green-card);
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: 12px;
+padding: 16px 20px;
+margin-bottom: 24px;
+animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.spots-bar .label {
+font-size: 0.78rem;
+color: var(–text-dim);
+font-weight: 600;
+letter-spacing: 1px;
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+.spots-row {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.spots-count {
+font-family: ‘Cinzel’, serif;
+font-size: 1.8rem;
+font-weight: 700;
+color: var(–gold);
+min-width: 60px;
+}
+
+.progress-track {
+flex: 1;
+height: 8px;
+background: rgba(255,255,255,0.06);
+border-radius: 4px;
+overflow: hidden;
+}
+
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(–gold-dim), var(–gold));
+border-radius: 4px;
+transition: width 0.6s ease;
+}
+
+.spots-text {
+font-size: 0.78rem;
+color: var(–text-dim);
+white-space: nowrap;
+}
+
+/* ─── PLANS ─── */
+.section-title {
+font-family: ‘Cinzel’, serif;
+font-size: 0.7rem;
+letter-spacing: 4px;
+color: var(–gold-dim);
+text-transform: uppercase;
+margin-bottom: 12px;
+text-align: center;
+}
+
+.plans-grid {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 10px;
+margin-bottom: 28px;
+animation: fadeUp 0.8s 0.4s ease both;
+}
+
+@media(max-width: 480px) {
+.plans-grid { grid-template-columns: 1fr; }
+}
+
+.plan-card {
+background: var(–green-card);
+border: 2px solid rgba(201,168,76,0.15);
+border-radius: 14px;
+padding: 16px 12px;
+cursor: pointer;
+transition: all 0.25s ease;
+text-align: center;
+position: relative;
+}
+
+.plan-card:hover {
+border-color: var(–gold-dim);
+transform: translateY(-2px);
+}
+
+.plan-card.selected {
+border-color: var(–gold);
+background: rgba(201,168,76,0.07);
+box-shadow: 0 0 20px rgba(201,168,76,0.15);
+}
+
+.plan-card.featured::before {
+content: ‘MAIS POPULAR’;
+position: absolute;
+top: -10px; left: 50%; transform: translateX(-50%);
+background: linear-gradient(135deg, var(–gold), var(–gold-light));
+color: #0a1a0e;
+font-size: 0.55rem;
+font-weight: 800;
+letter-spacing: 2px;
+padding: 3px 10px;
+border-radius: 10px;
+}
+
+.plan-name {
+font-family: ‘Cinzel’, serif;
+font-size: 0.7rem;
+letter-spacing: 2px;
+color: var(–text-dim);
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+.plan-price-original {
+font-size: 0.72rem;
+color: var(–text-dim);
+text-decoration: line-through;
+margin-bottom: 2px;
+}
+
+.plan-price-new {
+font-family: ‘Cinzel’, serif;
+font-size: 1.4rem;
+font-weight: 700;
+color: var(–gold-light);
+line-height: 1.1;
+}
+
+.plan-price-new span {
+font-size: 0.65rem;
+color: var(–text-dim);
+font-family: ‘Nunito’, sans-serif;
+font-weight: 400;
+display: block;
+}
+
+.plan-saving {
+font-size: 0.68rem;
+color: var(–success);
+font-weight: 700;
+margin-top: 6px;
+}
+
+.plan-total {
+font-size: 0.7rem;
+color: var(–text-dim);
+margin-top: 4px;
+}
+
+/* ─── FORM ─── */
+.form-card {
+background: var(–green-card);
+border: 1px solid rgba(201,168,76,0.12);
+border-radius: 16px;
+padding: 24px 20px;
+margin-bottom: 20px;
+animation: fadeUp 0.8s 0.5s ease both;
+}
+
+.form-card .card-title {
+font-family: ‘Cinzel’, serif;
+font-size: 0.75rem;
+letter-spacing: 3px;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 18px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.form-card .card-title::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: linear-gradient(90deg, rgba(201,168,76,0.3), transparent);
+}
+
+.field-group {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+}
+
+@media(max-width: 480px) {
+.field-group { grid-template-columns: 1fr; }
+}
+
+.field-group.full { grid-template-columns: 1fr; }
+
+.field {
+display: flex;
+flex-direction: column;
+gap: 6px;
+margin-bottom: 14px;
+}
+
+.field label {
+font-size: 0.72rem;
+font-weight: 700;
+color: var(–gold-dim);
+letter-spacing: 1px;
+text-transform: uppercase;
+}
+
+.field input, .field select, .field textarea {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: 10px;
+color: var(–white);
+font-family: ‘Nunito’, sans-serif;
+font-size: 0.9rem;
+padding: 11px 14px;
+outline: none;
+transition: border-color 0.2s, background 0.2s;
+width: 100%;
+}
+
+.field input::placeholder { color: rgba(255,255,255,0.2); }
+
+.field input:focus, .field select:focus {
+border-color: var(–gold);
+background: rgba(201,168,76,0.05);
+}
+
+.field select option { background: #0e1f14; }
+
+/* ─── PAYMENT TOGGLE ─── */
+.payment-options {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 8px;
+margin-top: 6px;
+}
+
+.pay-opt {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: 10px;
+padding: 10px 8px;
+cursor: pointer;
+text-align: center;
+transition: all 0.2s;
+font-size: 0.75rem;
+font-weight: 600;
+color: var(–text-dim);
+}
+
+.pay-opt:hover { border-color: var(–gold-dim); }
+
+.pay-opt.active {
+border-color: var(–gold);
+background: rgba(201,168,76,0.08);
+color: var(–gold-light);
+}
+
+.pay-opt .pay-icon { font-size: 1.2rem; display: block; margin-bottom: 4px; }
+
+/* ─── SUMMARY BOX ─── */
+.summary-box {
+background: linear-gradient(135deg, rgba(26,58,36,0.8), rgba(14,31,20,0.9));
+border: 1px solid rgba(201,168,76,0.3);
+border-radius: 14px;
+padding: 18px 20px;
+margin-bottom: 20px;
+animation: fadeUp 0.8s 0.6s ease both;
+}
+
+.summary-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 6px 0;
+font-size: 0.85rem;
+}
+
+.summary-row .s-label { color: var(–text-dim); }
+.summary-row .s-val { color: var(–text); font-weight: 600; }
+.summary-row .s-val.green { color: var(–success); }
+.summary-row .s-val.gold { color: var(–gold-light); font-family: ‘Cinzel’, serif; font-size: 1rem; }
+.summary-row .s-val.strike { text-decoration: line-through; color: var(–text-dim); font-weight: 400; }
+
+.summary-divider {
+height: 1px;
+background: rgba(201,168,76,0.15);
+margin: 8px 0;
+}
+
+/* ─── SUBMIT BTN ─── */
+.btn-submit {
+width: 100%;
+background: linear-gradient(135deg, var(–gold-dim), var(–gold), var(–gold-light));
+color: #0a1a0e;
+font-family: ‘Cinzel’, serif;
+font-size: 0.9rem;
+font-weight: 700;
+letter-spacing: 3px;
+padding: 16px;
+border: none;
+border-radius: 14px;
+cursor: pointer;
+transition: all 0.3s;
+text-transform: uppercase;
+animation: fadeUp 0.8s 0.7s ease both;
+position: relative;
+overflow: hidden;
+}
+
+.btn-submit::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: linear-gradient(135deg, var(–gold-light), var(–gold));
+opacity: 0;
+transition: opacity 0.3s;
+}
+
+.btn-submit:hover::before { opacity: 1; }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+.btn-submit span { position: relative; z-index: 1; }
+
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ─── SUCCESS ─── */
+#success-screen {
+display: none;
+text-align: center;
+padding: 40px 20px;
+animation: fadeDown 0.6s ease both;
+}
+
+.success-icon {
+font-size: 4rem;
+margin-bottom: 20px;
+display: block;
+}
+
+#success-screen h2 {
+font-family: ‘Cinzel’, serif;
+font-size: 1.3rem;
+color: var(–gold-light);
+margin-bottom: 10px;
+}
+
+#success-screen p {
+color: var(–text-dim);
+font-size: 0.9rem;
+line-height: 1.6;
+margin-bottom: 20px;
+}
+
+.confirm-card {
+background: var(–green-card);
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: 12px;
+padding: 16px;
+text-align: left;
+margin-top: 16px;
+}
+
+/* ─── QR CODE ─── */
+.qr-section {
+background: var(–green-card);
+border: 1px solid rgba(201,168,76,0.15);
+border-radius: 16px;
+padding: 24px 20px;
+text-align: center;
+margin: 24px 0;
+animation: fadeUp 0.8s 0.8s ease both;
+}
+
+.qr-section h3 {
+font-family: ‘Cinzel’, serif;
+font-size: 0.75rem;
+letter-spacing: 4px;
+color: var(–gold-dim);
+text-transform: uppercase;
+margin-bottom: 16px;
+}
+
+#qrcode {
+display: inline-block;
+padding: 12px;
+background: white;
+border-radius: 12px;
+margin-bottom: 14px;
+}
+
+.qr-url-input {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: 10px;
+color: var(–text);
+font-family: ‘Nunito’, sans-serif;
+font-size: 0.82rem;
+padding: 10px 14px;
+width: 100%;
+outline: none;
+margin-bottom: 10px;
+transition: border-color 0.2s;
+}
+
+.qr-url-input:focus { border-color: var(–gold); }
+
+.btn-gen-qr {
+background: transparent;
+border: 1px solid var(–gold-dim);
+color: var(–gold);
+font-family: ‘Nunito’, sans-serif;
+font-size: 0.82rem;
+font-weight: 700;
+padding: 9px 20px;
+border-radius: 8px;
+cursor: pointer;
+transition: all 0.2s;
+letter-spacing: 1px;
+}
+
+.btn-gen-qr:hover { background: rgba(201,168,76,0.1); }
+
+.qr-hint { font-size: 0.75rem; color: var(–text-dim); margin-top: 10px; line-height: 1.5; }
+
+/* ─── ADMIN ─── */
+.admin-toggle {
+text-align: center;
+margin-top: 40px;
+}
+
+.btn-admin {
+background: transparent;
+border: 1px solid rgba(255,255,255,0.1);
+color: rgba(255,255,255,0.3);
+font-size: 0.72rem;
+padding: 7px 16px;
+border-radius: 8px;
+cursor: pointer;
+font-family: ‘Nunito’, sans-serif;
+transition: all 0.2s;
+}
+
+.btn-admin:hover { color: var(–text-dim); border-color: rgba(255,255,255,0.2); }
+
+#admin-panel {
+display: none;
+background: var(–green-card);
+border: 1px solid rgba(201,168,76,0.15);
+border-radius: 14px;
+padding: 20px;
+margin-top: 12px;
+}
+
+.admin-header {
+font-family: ‘Cinzel’, serif;
+font-size: 0.75rem;
+letter-spacing: 3px;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 14px;
+}
+
+#admin-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.75rem;
+overflow-x: auto;
+display: block;
+}
+
+#admin-table th {
+background: rgba(201,168,76,0.1);
+color: var(–gold-dim);
+text-align: left;
+padding: 8px 10px;
+font-weight: 700;
+white-space: nowrap;
+}
+
+#admin-table td {
+padding: 8px 10px;
+border-bottom: 1px solid rgba(255,255,255,0.04);
+color: var(–text-dim);
+white-space: nowrap;
+}
+
+.btn-export {
+background: linear-gradient(135deg, var(–gold-dim), var(–gold));
+color: #0a1a0e;
+font-family: ‘Nunito’, sans-serif;
+font-size: 0.8rem;
+font-weight: 700;
+padding: 9px 20px;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+margin-top: 14px;
+display: inline-block;
+letter-spacing: 1px;
+}
+
+.btn-clear {
+background: transparent;
+border: 1px solid rgba(224,82,82,0.4);
+color: rgba(224,82,82,0.7);
+font-size: 0.75rem;
+padding: 8px 16px;
+border-radius: 8px;
+cursor: pointer;
+margin-top: 14px;
+margin-left: 10px;
+font-family: ‘Nunito’, sans-serif;
+}
+
+.admin-stats {
+display: flex;
+gap: 12px;
+margin-bottom: 16px;
+flex-wrap: wrap;
+}
+
+.stat-pill {
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(201,168,76,0.15);
+border-radius: 8px;
+padding: 8px 14px;
+font-size: 0.78rem;
+}
+
+.stat-pill strong { color: var(–gold-light); display: block; font-family: ‘Cinzel’, serif; font-size: 1.1rem; }
+
+.admin-pw-wrap { display: flex; gap: 10px; margin-bottom: 14px; }
+.admin-pw-wrap input {
+flex: 1;
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(201,168,76,0.2);
+border-radius: 8px;
+color: var(–white);
+padding: 9px 14px;
+font-family: ‘Nunito’, sans-serif;
+font-size: 0.85rem;
+outline: none;
+}
+
+.admin-pw-wrap button {
+background: var(–gold-dim);
+color: #0a1a0e;
+border: none;
+border-radius: 8px;
+padding: 9px 18px;
+cursor: pointer;
+font-weight: 700;
+font-size: 0.82rem;
+}
+
+#admin-content { display: none; }
+
+/* ─── TOAST ─── */
+.toast {
+position: fixed;
+bottom: 24px; left: 50%; transform: translateX(-50%);
+background: var(–green-mid);
+border: 1px solid var(–gold-dim);
+color: var(–gold-light);
+padding: 12px 24px;
+border-radius: 30px;
+font-size: 0.85rem;
+font-weight: 600;
+z-index: 999;
+animation: toastIn 0.3s ease;
+white-space: nowrap;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeDown {
+from { opacity: 0; transform: translateY(-20px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastIn {
+from { opacity: 0; transform: translate(-50%, 20px); }
+to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.required { color: var(–gold); font-size: 0.7rem; }
+
+.separator {
+display: flex;
+align-items: center;
+gap: 12px;
+margin: 20px 0;
+color: var(–text-dim);
+font-size: 0.72rem;
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+
+.separator::before, .separator::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: rgba(201,168,76,0.1);
+}
+
+.field-hint { font-size: 0.7rem; color: var(–text-dim); margin-top: 2px; }
+</style>
+
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HERO -->
+
+  <div class="hero">
+    <img src="https://i.imgur.com/placeholder.png"
+         id="hero-logo"
+         class="hero-logo"
+         alt="Pardo Fit Club"
+         onerror="this.style.display='none'">
+    <h1>PARDO</h1>
+    <h2>FIT CLUB</h2>
+  </div>
+
+  <!-- FOUNDERS BANNER -->
+
+  <div class="founders-banner">
+    <div class="badge">🏆 FUNDADORES EXCLUSIVOS</div>
+    <h3>Benefícios dos 100 Primeiros Inscritos</h3>
+    <div class="benefits-row">
+      <div class="benefit-pill">
+        <span class="icon">🎁</span>
+        Isenção Total da Matrícula
+        <strong style="color:var(--gold-light)">(R$70)</strong>
+      </div>
+      <div class="benefit-pill">
+        <span class="icon">💎</span>
+        10% Desconto em Todos os Planos
+      </div>
+    </div>
+  </div>
+
+  <!-- SPOTS BAR -->
+
+  <div class="spots-bar">
+    <div class="label">Vagas disponíveis</div>
+    <div class="spots-row">
+      <div class="spots-count" id="spots-remaining">100</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="spots-text" id="spots-text">0 de 100 inscritos</div>
+    </div>
+  </div>
+
+  <!-- PLANS -->
+
+  <div class="section-title">Escolha seu plano fundador</div>
+  <div class="plans-grid" id="plans-grid">
+
+```
+<div class="plan-card" onclick="selectPlan(this,'mensal',240,216,'mês')">
+  <div class="plan-name">Mensal</div>
+  <div class="plan-price-original">R$240/mês</div>
+  <div class="plan-price-new">R$216<span>/mês</span></div>
+  <div class="plan-saving">-10% off</div>
+</div>
+
+<div class="plan-card featured" onclick="selectPlan(this,'semestral',200,180,'mês')">
+  <div class="plan-name">Semestral</div>
+  <div class="plan-price-original">R$200/mês</div>
+  <div class="plan-price-new">R$180<span>/mês</span></div>
+  <div class="plan-saving">-10% off</div>
+  <div class="plan-total">Total: R$1.080</div>
+</div>
+
+<div class="plan-card" onclick="selectPlan(this,'anual',180,162,'mês')">
+  <div class="plan-name">Anual</div>
+  <div class="plan-price-original">R$180/mês</div>
+  <div class="plan-price-new">R$162<span>/mês</span></div>
+  <div class="plan-saving">-10% off</div>
+  <div class="plan-total">Total: R$1.944</div>
+</div>
+```
+
+  </div>
+
+  <!-- FORM -->
+
+  <div id="form-section">
+
+```
+<div class="form-card">
+  <div class="card-title">📋 Dados Pessoais</div>
+
+  <div class="field-group full">
+    <div class="field">
+      <label>Nome completo <span class="required">*</span></label>
+      <input type="text" id="nome" placeholder="Seu nome completo">
+    </div>
+  </div>
+
+  <div class="field-group">
+    <div class="field">
+      <label>Telefone / WhatsApp <span class="required">*</span></label>
+      <input type="tel" id="telefone" placeholder="(67) 99999-0000" maxlength="16">
+    </div>
+    <div class="field">
+      <label>E-mail <span class="required">*</span></label>
+      <input type="email" id="email" placeholder="seu@email.com">
+    </div>
+  </div>
+
+  <div class="field-group">
+    <div class="field">
+      <label>CPF <span class="required">*</span></label>
+      <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="14">
+    </div>
+    <div class="field">
+      <label>RG <span class="required">*</span></label>
+      <input type="text" id="rg" placeholder="0000000-0" maxlength="12">
+    </div>
+  </div>
+</div>
+
+<div class="form-card">
+  <div class="card-title">📍 Endereço</div>
+
+  <div class="field-group full">
+    <div class="field">
+      <label>Endereço (Rua / Av.) <span class="required">*</span></label>
+      <input type="text" id="rua" placeholder="Rua, Avenida, etc.">
+    </div>
+  </div>
+
+  <div class="field-group">
+    <div class="field">
+      <label>Número <span class="required">*</span></label>
+      <input type="text" id="numero" placeholder="N°">
+    </div>
+    <div class="field">
+      <label>Bairro <span class="required">*</span></label>
+      <input type="text" id="bairro" placeholder="Bairro">
+    </div>
+  </div>
+
+  <div class="field-group">
+    <div class="field">
+      <label>Cidade <span class="required">*</span></label>
+      <input type="text" id="cidade" placeholder="Cidade" value="Ribas do Rio Pardo">
+    </div>
+    <div class="field">
+      <label>CEP</label>
+      <input type="text" id="cep" placeholder="00000-000" maxlength="9">
+    </div>
+  </div>
+</div>
+
+<div class="form-card">
+  <div class="card-title">💳 Forma de Pagamento</div>
+  <div class="field">
+    <label>Selecione como prefere pagar <span class="required">*</span></label>
+    <div class="payment-options">
+      <div class="pay-opt" onclick="selectPay(this,'PIX')" id="pay-pix">
+        <span class="pay-icon">⚡</span> PIX
+      </div>
+      <div class="pay-opt" onclick="selectPay(this,'Cartão de Crédito')" id="pay-credito">
+        <span class="pay-icon">💳</span> Crédito
+      </div>
+      <div class="pay-opt" onclick="selectPay(this,'Cartão de Débito')" id="pay-debito">
+        <span class="pay-icon">🏦</span> Débito
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary-box" id="summary-box" style="display:none">
+  <div class="section-title" style="margin-bottom:14px">Resumo da inscrição</div>
+  <div class="summary-row">
+    <span class="s-label">Plano selecionado</span>
+    <span class="s-val" id="sum-plano">—</span>
+  </div>
+  <div class="summary-row">
+    <span class="s-label">Valor mensal</span>
+    <span class="s-val" id="sum-mensal">—</span>
+  </div>
+  <div class="summary-row" id="sum-total-row" style="display:none">
+    <span class="s-label">Total do período</span>
+    <span class="s-val" id="sum-total">—</span>
+  </div>
+  <div class="summary-divider"></div>
+  <div class="summary-row">
+    <span class="s-label">Taxa de Matrícula</span>
+    <span class="s-val strike">R$70,00</span>
+  </div>
+  <div class="summary-row">
+    <span class="s-label">Desconto Fundadores (10%)</span>
+    <span class="s-val green" id="sum-desconto">—</span>
+  </div>
+  <div class="summary-divider"></div>
+  <div class="summary-row">
+    <span class="s-label" style="font-weight:700;color:var(--text)">Taxa de Matrícula</span>
+    <span class="s-val green">🎁 ISENTA</span>
+  </div>
+  <div class="summary-row">
+    <span class="s-label" style="font-weight:700;color:var(--text)">Forma de pagamento</span>
+    <span class="s-val" id="sum-pagamento">—</span>
+  </div>
+</div>
+
+<button class="btn-submit" onclick="submitForm()" id="btn-submit" disabled>
+  <span>⚡ Garantir Minha Vaga de Fundador</span>
+</button>
+
+<p style="text-align:center;font-size:0.72rem;color:var(--text-dim);margin-top:12px;line-height:1.6">
+  Ao se inscrever, você concorda em ser contatado pela equipe Pardo Fit Club.<br>
+  Os benefícios são válidos exclusivamente para os 100 primeiros inscritos.
+</p>
+```
+
+  </div><!-- /form-section -->
+
+  <!-- SUCCESS SCREEN -->
+
+  <div id="success-screen">
+    <span class="success-icon">🏆</span>
+    <h2>Inscrição Confirmada!</h2>
+    <p>Bem-vindo(a) ao time de Fundadores do <strong style="color:var(--gold-light)">Pardo Fit Club</strong>!<br>
+    Em breve nossa equipe entrará em contato pelo WhatsApp para confirmar os detalhes.</p>
+    <div class="confirm-card" id="confirm-details"></div>
+    <button class="btn-submit" onclick="location.reload()" style="margin-top:20px;max-width:280px;margin-inline:auto;display:block">
+      <span>Voltar ao início</span>
+    </button>
+  </div>
+
+  <!-- QR CODE SECTION -->
+
+  <div class="separator">Compartilhar</div>
+
+  <div class="qr-section">
+    <h3>📲 QR Code & Link de Inscrição</h3>
+    <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:16px">
+      Cole o link do seu site / GitHub Pages abaixo para gerar o QR Code do Instagram:
+    </p>
+    <input class="qr-url-input" id="qr-url-input"
+           placeholder="https://seusite.github.io/pardo-fit-club"
+           value="">
+    <br>
+    <button class="btn-gen-qr" onclick="generateQR()">Gerar QR Code</button>
+    <div id="qrcode" style="display:none;margin:16px auto 0"></div>
+    <div id="qr-link" style="display:none">
+      <p class="qr-hint">
+        🔗 Link direto:<br>
+        <a id="qr-link-text" href="#" target="_blank"
+           style="color:var(--gold-light);word-break:break-all;font-size:0.8rem"></a>
+      </p>
+      <button class="btn-gen-qr" onclick="copyLink()" style="margin-top:8px">📋 Copiar Link</button>
+    </div>
+    <p class="qr-hint" style="margin-top:12px">
+      💡 Para publicar: hospede este arquivo no <strong>GitHub Pages</strong> ou qualquer servidor,<br>cole o link acima e baixe o QR Code para postar no Instagram.
+    </p>
+  </div>
+
+  <!-- ADMIN -->
+
+  <div class="admin-toggle">
+    <button class="btn-admin" onclick="toggleAdmin()">⚙️ Painel Admin</button>
+  </div>
+
+  <div id="admin-panel">
+    <div class="admin-header">Painel Administrativo</div>
+    <div class="admin-pw-wrap">
+      <input type="password" id="admin-pw" placeholder="Senha admin" onkeydown="if(event.key==='Enter')checkAdmin()">
+      <button onclick="checkAdmin()">Entrar</button>
+    </div>
+    <div id="admin-content">
+      <div class="admin-stats" id="admin-stats"></div>
+      <div style="overflow-x:auto">
+        <table id="admin-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Nome</th><th>Telefone</th><th>Email</th>
+              <th>CPF</th><th>RG</th><th>Plano</th>
+              <th>Pagamento</th><th>Cidade</th><th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+      <button class="btn-export" onclick="exportCSV()">⬇️ Exportar CSV</button>
+      <button class="btn-clear" onclick="clearData()">🗑 Limpar dados (cuidado!)</button>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────
+const ADMIN_PASSWORD = 'pardofit2025';
+const MAX_SLOTS = 100;
+
+let selectedPlan = null;
+let selectedPayment = null;
+let registrations = [];
+
+// Load from localStorage
+function loadData() {
+  try {
+    const raw = localStorage.getItem('pardofit_registrations');
+    registrations = raw ? JSON.parse(raw) : [];
+  } catch(e) { registrations = []; }
+}
+
+function saveData() {
+  localStorage.setItem('pardofit_registrations', JSON.stringify(registrations));
+}
+
+// ─── INIT ─────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  loadData();
+  updateSpots();
+
+  // Logo from uploaded image (base64 fallback)
+  const logoImg = document.getElementById('hero-logo');
+   // same folder when hosted
+  logoImg.onerror = () => {
+    // Show text fallback
+    logoImg.style.display = 'none';
+  };
+
+  // Mask inputs
+  document.getElementById('cpf').addEventListener('input', e => {
+    e.target.value = maskCPF(e.target.value);
+  });
+  document.getElementById('telefone').addEventListener('input', e => {
+    e.target.value = maskPhone(e.target.value);
+  });
+  document.getElementById('cep').addEventListener('input', e => {
+    e.target.value = maskCEP(e.target.value);
+  });
+});
+
+// ─── SPOTS ────────────────────────────────────────────────────
+function updateSpots() {
+  const used = registrations.length;
+  const remaining = Math.max(0, MAX_SLOTS - used);
+  document.getElementById('spots-remaining').textContent = remaining;
+  document.getElementById('spots-text').textContent = `${used} de ${MAX_SLOTS} inscritos`;
+  const pct = (used / MAX_SLOTS) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  if (remaining === 0) {
+    document.getElementById('btn-submit').disabled = true;
+    document.getElementById('btn-submit').querySelector('span').textContent = '⛔ Vagas Esgotadas';
+  }
+}
+
+// ─── PLAN SELECT ──────────────────────────────────────────────
+function selectPlan(el, name, origPrice, discPrice, period) {
+  document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlan = { name, origPrice, discPrice, period };
+  updateSummary();
+  checkSubmitReady();
+}
+
+// ─── PAYMENT SELECT ───────────────────────────────────────────
+function selectPay(el, method) {
+  document.querySelectorAll('.pay-opt').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  selectedPayment = method;
+  updateSummary();
+  checkSubmitReady();
+}
+
+// ─── SUMMARY ──────────────────────────────────────────────────
+function updateSummary() {
+  if (!selectedPlan && !selectedPayment) return;
+  const box = document.getElementById('summary-box');
+  box.style.display = 'block';
+
+  if (selectedPlan) {
+    const planLabel = selectedPlan.name.charAt(0).toUpperCase() + selectedPlan.name.slice(1);
+    document.getElementById('sum-plano').textContent = 'Plano ' + planLabel;
+    document.getElementById('sum-mensal').textContent = `R$${selectedPlan.discPrice},00/mês`;
+
+    const savings = ((selectedPlan.origPrice - selectedPlan.discPrice) * (selectedPlan.name === 'anual' ? 12 : selectedPlan.name === 'semestral' ? 6 : 1)).toFixed(0);
+    document.getElementById('sum-desconto').textContent = `– R$${savings},00`;
+
+    const totalRow = document.getElementById('sum-total-row');
+    if (selectedPlan.name === 'anual') {
+      totalRow.style.display = 'flex';
+      document.getElementById('sum-total').textContent = 'R$1.944,00';
+    } else if (selectedPlan.name === 'semestral') {
+      totalRow.style.display = 'flex';
+      document.getElementById('sum-total').textContent = 'R$1.080,00';
+    } else {
+      totalRow.style.display = 'none';
+    }
+  }
+
+  if (selectedPayment) {
+    document.getElementById('sum-pagamento').textContent = selectedPayment;
+  }
+}
+
+// ─── SUBMIT READY ─────────────────────────────────────────────
+function checkSubmitReady() {
+  const btn = document.getElementById('btn-submit');
+  if (selectedPlan && selectedPayment && registrations.length < MAX_SLOTS) {
+    btn.disabled = false;
+  }
+}
+
+// ─── FORM SUBMIT ──────────────────────────────────────────────
+function submitForm() {
+  const fields = {
+    nome:     document.getElementById('nome').value.trim(),
+    telefone: document.getElementById('telefone').value.trim(),
+    email:    document.getElementById('email').value.trim(),
+    cpf:      document.getElementById('cpf').value.trim(),
+    rg:       document.getElementById('rg').value.trim(),
+    rua:      document.getElementById('rua').value.trim(),
+    numero:   document.getElementById('numero').value.trim(),
+    bairro:   document.getElementById('bairro').value.trim(),
+    cidade:   document.getElementById('cidade').value.trim(),
+    cep:      document.getElementById('cep').value.trim(),
+  };
+
+  // Validate required
+  const required = ['nome','telefone','email','cpf','rg','rua','numero','bairro','cidade'];
+  for (const f of required) {
+    if (!fields[f]) {
+      showToast('⚠️ Preencha todos os campos obrigatórios');
+      document.getElementById(f).focus();
+      document.getElementById(f).style.borderColor = '#e05252';
+      setTimeout(() => document.getElementById(f).style.borderColor = '', 2000);
+      return;
+    }
+  }
+
+  if (!selectedPlan) { showToast('⚠️ Selecione um plano'); return; }
+  if (!selectedPayment) { showToast('⚠️ Selecione a forma de pagamento'); return; }
+  if (!validateEmail(fields.email)) { showToast('⚠️ E-mail inválido'); return; }
+
+  if (registrations.length >= MAX_SLOTS) {
+    showToast('⛔ Vagas esgotadas!'); return;
+  }
+
+  const registro = {
+    id: Date.now(),
+    numero_inscricao: registrations.length + 1,
+    data: new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR'),
+    ...fields,
+    plano: selectedPlan.name,
+    valor_mensal: selectedPlan.discPrice,
+    pagamento: selectedPayment
+  };
+
+  registrations.push(registro);
+  saveData();
+  updateSpots();
+
+  // Show success
+  document.getElementById('form-section').style.display = 'none';
+  const ss = document.getElementById('success-screen');
+  ss.style.display = 'block';
+
+  document.getElementById('confirm-details').innerHTML = `
+    <div class="summary-row"><span class="s-label">Inscrição nº</span><span class="s-val gold">#${registro.numero_inscricao}</span></div>
+    <div class="summary-row"><span class="s-label">Nome</span><span class="s-val">${registro.nome}</span></div>
+    <div class="summary-row"><span class="s-label">Plano</span><span class="s-val">${registro.plano}</span></div>
+    <div class="summary-row"><span class="s-label">Valor</span><span class="s-val">R$${registro.valor_mensal},00/mês</span></div>
+    <div class="summary-row"><span class="s-label">Pagamento</span><span class="s-val">${registro.pagamento}</span></div>
+    <div class="summary-row"><span class="s-label">Matrícula</span><span class="s-val green">🎁 ISENTA</span></div>
+  `;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── QR CODE ──────────────────────────────────────────────────
+let qrInstance = null;
+
+function generateQR() {
+  const url = document.getElementById('qr-url-input').value.trim();
+  if (!url) { showToast('⚠️ Cole o link primeiro'); return; }
+
+  const container = document.getElementById('qrcode');
+  container.style.display = 'inline-block';
+  container.innerHTML = '';
+
+  try {
+    qrInstance = new QRCode(container, {
+      text: url,
+      width: 180, height: 180,
+      colorDark: '#0e1f14',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  } catch(e) {
+    container.textContent = 'Erro ao gerar QR Code';
+  }
+
+  const linkDiv = document.getElementById('qr-link');
+  const linkText = document.getElementById('qr-link-text');
+  linkDiv.style.display = 'block';
+  linkText.textContent = url;
+  linkText.href = url;
+}
+
+function copyLink() {
+  const url = document.getElementById('qr-url-input').value.trim();
+  if (!url) return;
+  navigator.clipboard.writeText(url).then(() => showToast('✅ Link copiado!')).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('✅ Link copiado!');
+  });
+}
+
+// ─── ADMIN ────────────────────────────────────────────────────
+function toggleAdmin() {
+  const panel = document.getElementById('admin-panel');
+  panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+}
+
+function checkAdmin() {
+  const pw = document.getElementById('admin-pw').value;
+  if (pw === ADMIN_PASSWORD) {
+    document.getElementById('admin-content').style.display = 'block';
+    loadData();
+    renderAdmin();
+  } else {
+    showToast('❌ Senha incorreta');
+  }
+}
+
+function renderAdmin() {
+  loadData();
+  const tbody = document.getElementById('admin-tbody');
+  tbody.innerHTML = '';
+
+  registrations.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${r.numero_inscricao || i+1}</td>
+      <td>${r.nome}</td>
+      <td>${r.telefone}</td>
+      <td>${r.email}</td>
+      <td>${r.cpf}</td>
+      <td>${r.rg}</td>
+      <td>${r.plano} – R$${r.valor_mensal}/mês</td>
+      <td>${r.pagamento}</td>
+      <td>${r.cidade}</td>
+      <td>${r.data}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Stats
+  const planos = {};
+  const pagamentos = {};
+  registrations.forEach(r => {
+    planos[r.plano] = (planos[r.plano] || 0) + 1;
+    pagamentos[r.pagamento] = (pagamentos[r.pagamento] || 0) + 1;
+  });
+
+  const statsEl = document.getElementById('admin-stats');
+  statsEl.innerHTML = `
+    <div class="stat-pill"><strong>${registrations.length}</strong>Total Inscritos</div>
+    <div class="stat-pill"><strong>${MAX_SLOTS - registrations.length}</strong>Vagas Restantes</div>
+    ${Object.entries(planos).map(([k,v]) => `<div class="stat-pill"><strong>${v}</strong>${k}</div>`).join('')}
+    ${Object.entries(pagamentos).map(([k,v]) => `<div class="stat-pill"><strong>${v}</strong>${k}</div>`).join('')}
+  `;
+}
+
+function exportCSV() {
+  loadData();
+  if (!registrations.length) { showToast('Nenhum dado para exportar'); return; }
+
+  const headers = ['Nº','Nome','Telefone','Email','CPF','RG','Endereço','Número','Bairro','Cidade','CEP','Plano','Valor Mensal','Forma Pagamento','Data'];
+  const rows = registrations.map(r => [
+    r.numero_inscricao || '',
+    r.nome, r.telefone, r.email, r.cpf, r.rg,
+    r.rua, r.numero, r.bairro, r.cidade, r.cep,
+    r.plano, `R$${r.valor_mensal}`, r.pagamento, r.data
+  ]);
+
+  const csv = [headers, ...rows].map(row =>
+    row.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')
+  ).join('\n');
+
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `pardo_fit_club_inscritos_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('✅ CSV exportado!');
+}
+
+function clearData() {
+  if (confirm('⚠️ Tem certeza? Isso apagará TODOS os cadastros permanentemente!')) {
+    localStorage.removeItem('pardofit_registrations');
+    registrations = [];
+    updateSpots();
+    renderAdmin();
+    showToast('🗑 Dados apagados');
+  }
+}
+
+// ─── UTILS ────────────────────────────────────────────────────
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+function maskCPF(v) {
+  v = v.replace(/\D/g,'');
+  if (v.length > 9) return v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6,9)+'-'+v.slice(9,11);
+  if (v.length > 6) return v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6);
+  if (v.length > 3) return v.slice(0,3)+'.'+v.slice(3);
+  return v;
+}
+
+function maskPhone(v) {
+  v = v.replace(/\D/g,'');
+  if (v.length > 10) return '('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7,11);
+  if (v.length > 6) return '('+v.slice(0,2)+') '+v.slice(2,6)+'-'+v.slice(6);
+  if (v.length > 2) return '('+v.slice(0,2)+') '+v.slice(2);
+  return v;
+}
+
+function maskCEP(v) {
+  v = v.replace(/\D/g,'');
+  if (v.length > 5) return v.slice(0,5)+'-'+v.slice(5,8);
+  return v;
+}
+</script>
+
+</body>
+</html>
